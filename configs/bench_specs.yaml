@@ -1,0 +1,29 @@
+# Hard deterministic electrical, motion, and optical inspection thresholds.
+# Strictly independent of AI/ML models.
+
+electrical:
+  nominal_bus_voltage_v: 12.0
+  min_bus_voltage_v: 11.5
+  max_motor_current_ma: 900.0
+  min_led_current_ma: 160.0
+  max_led_current_ma: 340.0
+  harness_resistance_ohm: 0.45
+
+motion:
+  microstep_um: 0.625          # NEMA-17 16x microstepping on TR8x2 lead screw (3200 steps / 2 mm)
+  encoder_resolution_um: 0.5   # Quadrature optical linear/rotary encoder resolution
+  sample_rate_hz: 50.0         # 20.0 ms interval
+  max_pos_err_um: 25.0
+  max_settling_rms_um: 15.0
+
+optical:
+  max_reg_offset_um: 35.0
+  min_ncc_alignment: 0.72
+  min_mean_luma: 55.0
+  min_laplacian_sharpness: 120.0
+  sharpness_floor_by_source:
+    deeppcb: 120.0
+    mvtec_transistor: 10.0
+    mvtec_grid: 10.0
+  deeppcb_px_per_mm: 48.0
+  mvtec_px_per_mm: 64.0

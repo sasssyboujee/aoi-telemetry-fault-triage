@@ -1,0 +1,7 @@
+{
+  "deeppcb_conf_threshold": 0.35,
+  "deeppcb_iou_threshold": 0.45,
+  "mvtec_transistor_score_threshold": 13.1,
+  "mvtec_grid_score_threshold": 10.55,
+  "calibrated_note": "Thresholds calibrated against raw PatchCore L2 feature distances exported from Colab"
+}

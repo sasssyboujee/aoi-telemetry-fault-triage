@@ -1,0 +1,80 @@
+# Physics parameters for nominal operation and 5 injected hardware/surface fault modes.
+
+profiles:
+  NOMINAL_PASS:
+    description: "Healthy stage kinematics, nominal 12V/PWM rail, golden defect-free sample."
+    backlash_lag_um_range: [1.0, 8.0]
+    stall_probability: 0.0
+    peak_motor_current_ma_range: [560.0, 680.0]
+    hold_motor_current_ma_range: [170.0, 195.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [232.0, 248.0]
+    luma_scale_range: [0.97, 1.03]
+    blur_kernel_size: 0
+    settling_ringing_um: 3.5
+    use_defective_image: false
+
+  TRUE_SURFACE_DEFECT:
+    description: "Healthy stage kinematics, nominal 12V/PWM rail, real defective PCB/component sample."
+    backlash_lag_um_range: [1.0, 8.0]
+    stall_probability: 0.0
+    peak_motor_current_ma_range: [560.0, 680.0]
+    hold_motor_current_ma_range: [170.0, 195.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [232.0, 248.0]
+    luma_scale_range: [0.97, 1.03]
+    blur_kernel_size: 0
+    settling_ringing_um: 3.5
+    use_defective_image: true
+
+  MECHANICAL_BACKLASH_SLIP:
+    description: "Loose shaft coupler or belt slip: normal motor current, 110-260 um encoder lag, matching image translation."
+    backlash_lag_um_range: [115.0, 255.0]
+    stall_probability: 0.0
+    peak_motor_current_ma_range: [540.0, 670.0]
+    hold_motor_current_ma_range: [165.0, 195.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [232.0, 248.0]
+    luma_scale_range: [0.97, 1.03]
+    blur_kernel_size: 0
+    settling_ringing_um: 5.0
+    use_defective_image: false
+
+  MECHANICAL_STALL_JAM:
+    description: "Mid-travel linear rail binding: encoder freezes (>600 um error), current spikes 1200-1550 mA, 12V rail sags <11.45V."
+    backlash_lag_um_range: [650.0, 1200.0]
+    stall_probability: 1.0
+    peak_motor_current_ma_range: [1220.0, 1520.0]
+    hold_motor_current_ma_range: [1150.0, 1420.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [220.0, 238.0]
+    luma_scale_range: [0.95, 1.01]
+    blur_kernel_size: 0
+    settling_ringing_um: 4.0
+    use_defective_image: false
+
+  ILLUMINATION_DRIFT_DROP:
+    description: "MOSFET/LED ring-light degradation: PWM command stays 80% while LED current drops to 40-75 mA and frame darkens."
+    backlash_lag_um_range: [1.0, 8.0]
+    stall_probability: 0.0
+    peak_motor_current_ma_range: [560.0, 680.0]
+    hold_motor_current_ma_range: [170.0, 195.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [42.0, 74.0]
+    luma_scale_range: [0.24, 0.34]
+    blur_kernel_size: 0
+    settling_ringing_um: 3.5
+    use_defective_image: false
+
+  OPTICAL_DEFOCUS_VIBRATION:
+    description: "Loose Z-mount / structural resonance: underdamped settling ringing (>28 um RMS) and optical blur dropping sharpness >65%."
+    backlash_lag_um_range: [2.0, 12.0]
+    stall_probability: 0.0
+    peak_motor_current_ma_range: [570.0, 690.0]
+    hold_motor_current_ma_range: [175.0, 200.0]
+    led_pwm_cmd_pct: 80.0
+    led_current_ma_range: [232.0, 248.0]
+    luma_scale_range: [0.96, 1.02]
+    blur_kernel_size: 13
+    settling_ringing_um: 34.0
+    use_defective_image: false

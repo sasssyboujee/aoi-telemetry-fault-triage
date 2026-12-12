@@ -1,0 +1,31 @@
+# Environment secrets & local overrides
+.env
+.env.*
+!.env.example
+*service-account*.json
+*.pem
+*.key
+
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Datasets & large artifacts
+data/raw/
+data/processed/
+outputs/
+models/*.onnx
+!models/README.md
+!models/calibration_thresholds.json
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/

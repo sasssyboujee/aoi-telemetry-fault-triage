@@ -1,0 +1,17 @@
+.git/
+.venv/
+.env
+.pytest_cache/
+__pycache__/
+*.pyc
+data/
+outputs/
+models/
+notebooks/
+tests/
+docs/
+scripts/
+*.zip
+*.onnx
+*.pt
+*.pth
